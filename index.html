@@ -256,7 +256,7 @@ body{font-family:var(--sans);color:var(--ink);background:var(--cream);overflow-x
 const DATA = {
   name: "Соня",
   eyebrow: "С днём рождения",
-  sub: "тебе 17",                     // "" — убрать
+  sub: "17",                         // "" — убрать
   hero: "p1.jpg",
   age: "17",
   balloonsImg: "balloons17.png",
@@ -269,8 +269,8 @@ const DATA = {
     "Спасибо, что ты у меня есть, люблю сильно-сильно ❤️💋"
   ],
 
-  footTo: "С любовью",
-  footBig: "Соня",
+  footTo: "",
+  footBig: "люблю",
   footFrom: "",
 
   music: "music.mp3",
@@ -292,7 +292,7 @@ $("heroImg").style.backgroundImage=`url("${DATA.hero}")`;
 $("badgeText").textContent=DATA.badgeText;
 $("age").innerHTML=DATA.balloonsImg?`<img src="${DATA.balloonsImg}" alt="${DATA.age}">`:`<div class="num">${DATA.age}</div>`;
 $("marq").innerHTML=(`<span>${DATA.marquee}</span>`).repeat(12);
-$("footTo").textContent=DATA.footTo;$("footBig").textContent=DATA.footBig;$("footFrom").textContent=DATA.footFrom;
+$("footTo").textContent=DATA.footTo;if(!DATA.footTo)$("footTo").style.display="none";$("footBig").textContent=DATA.footBig;$("footFrom").textContent=DATA.footFrom;
 document.title="С днём рождения, "+DATA.name+" 🤎";
 $("msgBody").innerHTML=(DATA.message&&DATA.message.length)?DATA.message.map(t=>`<p>${t}</p>`).join("")
   :`<p class="placeholder">(здесь будет текст)</p>`;
